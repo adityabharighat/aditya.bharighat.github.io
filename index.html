@@ -542,6 +542,36 @@
     transform: translateY(-3px);
     background: var(--bg-elev);
   }
+  /* Pills that link out: accent border, brighter label, corner arrow */
+  a.interest-pill {
+    display: block;
+    position: relative;
+    text-decoration: none;
+    cursor: pointer;
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-card));
+  }
+  a.interest-pill .interest-label { color: var(--text); }
+  a.interest-pill::after {
+    content: "↗";
+    position: absolute;
+    top: 0.6rem;
+    right: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--accent-2);
+    transition: transform 0.25s ease;
+  }
+  a.interest-pill:hover,
+  a.interest-pill:focus-visible {
+    border-color: var(--accent-2);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-elev));
+    box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--accent-2) 45%, transparent);
+    transform: translateY(-3px);
+    outline: none;
+  }
+  a.interest-pill:hover::after,
+  a.interest-pill:focus-visible::after { transform: translate(2px, -2px); }
   .interest-emoji {
     font-size: 2rem;
     margin-bottom: 0.5rem;
@@ -614,6 +644,11 @@
     max-width: 540px;
     margin: 0 auto 2.5rem;
     font-size: 1.1rem;
+  }
+  .btn-icon {
+    width: 1.35em;
+    height: 1.35em;
+    flex-shrink: 0;
   }
   .contact-links {
     display: flex;
@@ -841,6 +876,7 @@
           <span class="skill-tag">NestJS</span>
           <span class="skill-tag">REST API Design</span>
           <span class="skill-tag">GraphQL</span>
+          <span class="skill-tag">Solace</span>
         </div>
       </div>
       <div class="skill-card">
@@ -850,6 +886,7 @@
           <span class="skill-tag">MySQL</span>
           <span class="skill-tag">MongoDB</span>
           <span class="skill-tag">Redis</span>
+          <span class="skill-tag">Neo4j</span>
         </div>
       </div>
       <div class="skill-card">
@@ -874,6 +911,7 @@
           <span class="skill-tag">Agentic AI</span>
           <span class="skill-tag">AI Orchestration</span>
           <span class="skill-tag">Agent Mesh</span>
+          <span class="skill-tag">n8n</span>
           <span class="skill-tag">Jest</span>
           <span class="skill-tag">Git</span>
           <span class="skill-tag">npm</span>
@@ -982,9 +1020,9 @@
     </p>
     <div class="beyond-grid">
       <div class="interest-pill"><div class="interest-emoji">🥁</div><div class="interest-label">Ghatam & Flute</div></div>
-      <div class="interest-pill"><div class="interest-emoji">🥾</div><div class="interest-label">Hiking</div></div>
-      <div class="interest-pill"><div class="interest-emoji">📷</div><div class="interest-label">Wildlife Photography</div></div>
-      <div class="interest-pill"><div class="interest-emoji">🎬</div><div class="interest-label">Cinematography</div></div>
+      <a class="interest-pill" href="https://www.adityabharighat.com/treks" target="_blank" rel="noopener noreferrer"><div class="interest-emoji">🥾</div><div class="interest-label">Trekking</div></a>
+      <a class="interest-pill" href="https://www.adityabharighat.com/work" target="_blank" rel="noopener noreferrer"><div class="interest-emoji">📷</div><div class="interest-label">Wildlife Photography</div></a>
+      <a class="interest-pill" href="https://www.adityabharighat.com/work/videos" target="_blank" rel="noopener noreferrer"><div class="interest-emoji">🎬</div><div class="interest-label">Cinematography</div></a>
       <div class="interest-pill"><div class="interest-emoji">✈️</div><div class="interest-label">Travelling</div></div>
       <div class="interest-pill"><div class="interest-emoji">🏸</div><div class="interest-label">Badminton</div></div>
       <div class="interest-pill"><div class="interest-emoji">🏐</div><div class="interest-label">Volleyball</div></div>
@@ -1035,8 +1073,9 @@
       Whether you have a role to discuss, a product to architect, or just want to swap notes on AI agents and clean APIs — my inbox is open.
     </p>
     <div class="contact-links">
-      <a href="mailto:adityabharighat@gmail.com" class="btn btn-primary">✉ adityabharighat@gmail.com</a>
+      <a href="mailto:adityabharighat@gmail.com" class="btn btn-primary"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> adityabharighat@gmail.com</a>
       <a href="https://linkedin.com/in/aditya-bharighat" target="_blank" rel="noopener" class="btn btn-ghost">in LinkedIn</a>
+      <!-- <a href="tel:+919916999688" class="btn btn-ghost">📞 +91 9916999688</a> -->
     </div>
   </div>
 </section>
